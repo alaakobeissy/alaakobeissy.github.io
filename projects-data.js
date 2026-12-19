@@ -51,7 +51,7 @@ const PROJECTS = [
     title: "Ghandour Market",
     shortDesc: "On-demand grocery delivery & comprehensive retail/wholesale marketplace (Maarkeh 24/7).",
     subtitle: "Ensuring continuous availability of fresh essentials, groceries, beverages & household supplies",
-    image: "Ghandour-breif.jpg",
+    image: "Ghandour-breif.png",
     meta: [
       { label: "MODEL", val: "B2B & B2C" },
       { label: "PLATFORMS", val: "iOS · Android" },
@@ -95,7 +95,7 @@ const PROJECTS = [
     title: "SAD — Wholesale Distribution",
     shortDesc: "B2B beverage supply-chain platform connecting brands, retail merchants, and delivery drivers.",
     subtitle: "Société Abidjanaise de Distribution (Abidjan, Ivory Coast)",
-    image: "SAD-breif.jpg",
+    image: "SAD-breif.png",
     meta: [
       { label: "APPS", val: "Merchant + Driver" },
       { label: "PLATFORMS", val: "iOS · Android" },
@@ -183,7 +183,7 @@ const PROJECTS = [
     title: "MovieStar",
     shortDesc: "Classic cinema trivia and vintage film quiz game spanning 100 years of movie history (1920–2020).",
     subtitle: "Test your cinema mastery across historic movie decades, iconic vintage posters & directors",
-    image: "Moviestar-breif.jpg",
+    image: "Moviestar-breif.png",
     meta: [
       { label: "APP", val: "Trivia Game" },
       { label: "PLATFORMS", val: "iOS · Android" },
@@ -227,7 +227,7 @@ const PROJECTS = [
     title: "MegaBrands Outlet",
     shortDesc: "Luxury fashion and lifestyle e-commerce app with curated global brands and instant checkout.",
     subtitle: "Authentic high-end collections, curated international brands & seamless checkout",
-    image: "megabrands-breif.jpg",
+    image: "megabrands-breif.png",
     meta: [
       { label: "APP", val: "E-Commerce" },
       { label: "PLATFORMS", val: "iOS · Android" },
@@ -315,7 +315,7 @@ const PROJECTS = [
     title: "GuideMe",
     shortDesc: "Academic tutoring and session booking app connecting students, teachers, and coordinators.",
     subtitle: "Seamless academic support connecting Students, Teachers & Coordinators (CIS College & HOPES-LEB)",
-    image: "GuideMe-breif.jpg",
+    image: "GuideMe-breif.png",
     meta: [
       { label: "APP", val: "Session Booking" },
       { label: "PLATFORMS", val: "iOS · Android" },
