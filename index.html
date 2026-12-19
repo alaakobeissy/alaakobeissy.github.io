@@ -44,21 +44,21 @@
   </header>
 
   <main>
+    <!-- Hero Section -->
     <section class="hero" id="home">
-      <div class="container hero-grid">
-        <div>
+      <div class="container hero-grid" style="align-items: flex-end;">
+        <div style="padding-bottom: 40px;">
           <h1><span>Building</span> Scalable Apps &amp; Empowering Developers</h1>
           <p class="hero-quote">
             14+ years of software engineering experience. Senior Flutter Developer, AI Educator, Tech Mentor, and Social Media Manager.
           </p>
           <a href="#projects" class="btn-accent">Explore All Projects <span class="arrow">&gt;</span></a>
         </div>
-        <div class="hero-visual">
-          <div class="hero-photo-box">
-            <div class="hero-initials">AK</div>
-            <p style="color:#fff; font-weight:700; margin-top:8px;">ALAA KOBEISSY</p>
-            <p style="color:var(--text-muted); font-size:0.85rem;">Senior Flutter Developer &amp; AI Educator</p>
-          </div>
+        
+        <!-- الصورة الشفافة بدون خلفية مع تأثير ضوئي خفيف خلفها -->
+        <div class="hero-visual" style="position: relative; display: flex; justify-content: center; align-items: flex-end; overflow: visible;">
+          <div style="position: absolute; bottom: 10%; width: 280px; height: 280px; border-radius: 50%; background: radial-gradient(circle, rgba(201, 243, 29, 0.16) 0%, transparent 70%); filter: blur(20px); z-index: 1; pointer-events: none;"></div>
+          <img src="profile.png" alt="Alaa Kobeissy" style="position: relative; z-index: 2; max-width: 360px; width: 100%; height: auto; display: block; filter: drop-shadow(0 15px 35px rgba(0,0,0,0.6)); pointer-events: none;" />
         </div>
       </div>
     </section>
