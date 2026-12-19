@@ -44,7 +44,6 @@
   </header>
 
   <main>
-    <!-- Hero Section -->
     <section class="hero" id="home">
       <div class="container hero-grid" style="align-items: flex-end;">
         <div style="padding-bottom: 40px;">
@@ -54,8 +53,7 @@
           </p>
           <a href="#projects" class="btn-accent">Explore All Projects <span class="arrow">&gt;</span></a>
         </div>
-        
-        <!-- الصورة الشفافة بدون خلفية مع تأثير ضوئي خفيف خلفها -->
+
         <div class="hero-visual" style="position: relative; display: flex; justify-content: center; align-items: flex-end; overflow: visible;">
           <div style="position: absolute; bottom: 10%; width: 280px; height: 280px; border-radius: 50%; background: radial-gradient(circle, rgba(201, 243, 29, 0.16) 0%, transparent 70%); filter: blur(20px); z-index: 1; pointer-events: none;"></div>
           <img src="profile.png" alt="Alaa Kobeissy" style="position: relative; z-index: 2; max-width: 360px; width: 100%; height: auto; display: block; filter: drop-shadow(0 15px 35px rgba(0,0,0,0.6)); pointer-events: none;" />
@@ -174,11 +172,11 @@
     const grid = document.getElementById("projectsGrid");
     grid.innerHTML = PROJECTS.map(p => `
       <a href="project.html?id=${p.id}" class="proj-card">
-        <div class="proj-thumb">
-          <div class="proj-thumb-icon">${p.icon}</div>
-          <span style="color:var(--accent); font-size:0.75rem; font-weight:700; text-transform:uppercase;">${p.tag}</span>
+        <div class="proj-thumb" style="padding: 0; overflow: hidden;">
+          <img src="${p.image}" alt="${p.title}" style="width: 100%; height: 100%; object-fit: cover; display: block;" />
         </div>
         <div class="proj-body">
+          <span style="color:var(--accent); font-size:0.72rem; font-weight:700; text-transform:uppercase; margin-bottom:6px; display:block;">${p.tag}</span>
           <h3>${p.title}</h3>
           <p>${p.shortDesc}</p>
           <span class="proj-cta">View Full Page →</span>
