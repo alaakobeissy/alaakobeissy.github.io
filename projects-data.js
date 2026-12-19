@@ -1,6 +1,7 @@
 const PROJECTS = [
   {
     id: "tasali",
+    logo: "tasali.png",
     icon: "ت",
     tag: "Arabic Game • Custom UI",
     title: "TASALI (تسالي)",
@@ -46,6 +47,7 @@ const PROJECTS = [
   },
   {
     id: "ghandour",
+    logo: "ghandour.png",
     icon: "G",
     tag: "Grocery • B2B & B2C",
     title: "Ghandour Market",
@@ -90,6 +92,7 @@ const PROJECTS = [
   },
   {
     id: "sad",
+    logo: "sad.png",
     icon: "S",
     tag: "B2B Logistics • Abidjan",
     title: "SAD — Wholesale Distribution",
@@ -134,6 +137,7 @@ const PROJECTS = [
   },
   {
     id: "nadaservices",
+    logo: "nadaservices.png",
     icon: "N",
     tag: "Home Services • Platform",
     title: "NadaServices",
@@ -178,6 +182,7 @@ const PROJECTS = [
   },
   {
     id: "moviestar",
+    logo: "moviestar.png",
     icon: "M",
     tag: "Trivia Game • Cinema",
     title: "MovieStar",
@@ -222,6 +227,7 @@ const PROJECTS = [
   },
   {
     id: "megabrands",
+    logo: "megabrands.png",
     icon: "MB",
     tag: "E-Commerce • Fashion",
     title: "MegaBrands Outlet",
@@ -266,6 +272,7 @@ const PROJECTS = [
   },
   {
     id: "kalimat",
+    logo: "kalimat.png",
     icon: "K",
     tag: "NGO • Education (iPadOS)",
     title: "KALIMAT NGO",
@@ -310,6 +317,7 @@ const PROJECTS = [
   },
   {
     id: "guideme",
+    logo: "guideme.png",
     icon: "GM",
     tag: "EdTech • Tutoring App",
     title: "GuideMe",
