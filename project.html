@@ -32,11 +32,12 @@
 
     document.getElementById("projectContainer").innerHTML = `
       <div class="app-hero">
-        <div class="app-icon-lg">${p.icon}</div>
+        <div class="app-icon-lg" style="background: #ffffff; border: 1px solid #e5e7eb; padding: 10px; overflow: hidden;">
+          <img src="${p.logo}" alt="${p.title} Logo" style="width: 100%; height: 100%; object-fit: contain; display: block;" onerror="this.style.display='none'; this.parentElement.style.background='#0b0d0e'; this.parentElement.textContent='${p.icon}';" />
+        </div>
         <div>
           <h1>${p.title}</h1>
           <p class="app-sub">${p.subtitle}</p>
-          <a href="https://github.com/alaakobeissy" target="_blank" class="app-btn-gh">GitHub ↗</a>
         </div>
       </div>
 
