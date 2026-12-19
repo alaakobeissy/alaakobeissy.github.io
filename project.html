@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project Case Study | Alaa Kobeissy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="project-page-body">
+
+  <div class="back-bar">
+    <div class="container">
+      <a href="index.html#projects" class="back-link">← Back to All Projects</a>
+    </div>
+  </div>
+
+  <main class="app-container" id="projectContainer">
+    <p>Loading project...</p>
+  </main>
+
+  <script src="projects-data.js"></script>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get("id") || "tasali";
+    const p = PROJECTS.find(item => item.id === id) || PROJECTS[0];
+    const others = PROJECTS.filter(item => item.id !== p.id).slice(0, 4);
+
+    document.title = `${p.title} | Alaa Kobeissy`;
+
+    document.getElementById("projectContainer").innerHTML = `
+      <div class="app-hero">
+        <div class="app-icon-lg">${p.icon}</div>
+        <div>
+          <h1>${p.title}</h1>
+          <p class="app-sub">${p.subtitle}</p>
+          <a href="https://github.com/alaakobeissy" target="_blank" class="app-btn-gh">GitHub ↗</a>
+        </div>
+      </div>
+
+      <div class="app-meta-bar">
+        ${p.meta.map(m => `<div><div class="app-meta-label">${m.label}</div><div class="app-meta-val">${m.val}</div></div>`).join("")}
+      </div>
+
+      <img src="${p.image}" alt="${p.title}" class="app-brief-img" onerror="this.style.display='none'" />
+
+      <h2 class="app-sec-title">Preview</h2>
+      <div class="preview-strip">
+        ${p.previews.map(s => `<div class="preview-slide"><strong>${s.title}</strong><span>${s.desc}</span></div>`).join("")}
+      </div>
+
+      <div class="app-two-col">
+        <div>
+          <h2 class="app-sec-title">About this app</h2>
+          <p style="color:#4b5563;">${p.about}</p>
+        </div>
+        <div class="built-box">
+          <h2 class="app-sec-title" style="font-size:1.15rem;">What I built</h2>
+          ${p.built.map(b => `<div class="built-item"><div class="check-dot">✓</div><div><strong style="display:block;font-size:0.9rem;">${b.t}</strong><span style="color:#6b7280;font-size:0.82rem;">${b.d}</span></div></div>`).join("")}
+        </div>
+      </div>
+
+      <h2 class="app-sec-title">Features</h2>
+      <div class="features-grid">
+        ${p.features.map(f => `<div class="feat-card"><div class="feat-icon">${f.icon}</div><div><strong style="display:block;font-size:0.9rem;">${f.t}</strong><span style="color:#6b7280;font-size:0.8rem;">${f.d}</span></div></div>`).join("")}
+      </div>
+
+      <h2 class="app-sec-title">Behind the scenes</h2>
+      <div class="cs-grid">
+        ${p.challenges.map(c => `<div class="cs-card"><span class="cs-label cs-ch">● Challenge</span><p style="font-size:0.9rem;color:#374151;">${c.ch}</p><span class="cs-label cs-sol">● Solution</span><p style="font-size:0.9rem;color:#374151;">${c.sol}</p></div>`).join("")}
+      </div>
+
+      <div class="app-two-col">
+        <div>
+          <h2 class="app-sec-title">Built with</h2>
+          <div class="pills">${p.stack.map(t => `<span class="pill">${t}</span>`).join("")}</div>
+        </div>
+        <div>
+          <h2 class="app-sec-title">Information</h2>
+          ${p.info.map(i => `<div class="info-row"><span style="color:#6b7280;">${i.k}</span><strong>${i.v}</strong></div>`).join("")}
+        </div>
+      </div>
+
+      <h2 class="app-sec-title" style="margin-top:20px;">More apps by Alaa</h2>
+      <div class="more-apps-grid">
+        ${others.map(o => `
+          <div class="more-app-card">
+            <div>
+              <strong style="display:block;font-size:0.95rem;">${o.title}</strong>
+              <span style="color:#6b7280;font-size:0.8rem;">${o.tag}</span>
+            </div>
+            <a href="project.html?id=${o.id}" class="more-app-btn">View</a>
+          </div>
+        `).join("")}
+      </div>
+    `;
+  </script>
+</body>
+</html>
