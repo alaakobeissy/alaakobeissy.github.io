@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Certificates & Credentials | Alaa Kobeissy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .certs-hero {
+      padding: 48px 0 32px;
+      border-bottom: 1px solid var(--border);
+      background: radial-gradient(circle at 80% 20%, rgba(201, 243, 29, 0.08), transparent 45%);
+    }
+    .certs-hero h1 { font-size: clamp(2.2rem, 4.5vw, 3.6rem); margin-bottom: 10px; }
+    .certs-hero h1 span { color: var(--accent); }
+    .certs-hero p { color: var(--text-muted); max-width: 640px; }
+
+    /* Featured Open University Card */
+    .ou-featured {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 28px;
+      align-items: center;
+      background: linear-gradient(135deg, #161d10 0%, #121517 100%);
+      border: 2px solid var(--accent);
+      border-radius: 16px;
+      padding: 36px;
+      margin: 40px 0;
+      box-shadow: 0 14px 40px rgba(201, 243, 29, 0.12);
+    }
+    .ou-badge {
+      display: inline-block;
+      background: var(--accent);
+      color: #0b0d0e;
+      font-weight: 800;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .ou-featured h2 { font-size: 2rem; margin-bottom: 12px; line-height: 1.15; }
+    .ou-featured p { color: var(--text-muted); font-size: 0.96rem; margin-bottom: 22px; }
+    .ou-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .ou-btn-dark {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #1c2125;
+      color: #ffffff;
+      border: 1px solid var(--border);
+      padding: 12px 20px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: 0.25s;
+    }
+    .ou-btn-dark:hover { background: var(--accent); color: #0b0d0e; border-color: var(--accent); }
+    .ou-thumb {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      background: #0b0d0e;
+      transition: 0.25s;
+    }
+    .ou-thumb:hover { transform: scale(1.02); border-color: var(--accent); }
+    .ou-thumb img { width: 100%; height: 240px; object-fit: cover; display: block; }
+
+    /* Regular Certificates Grid */
+    .cert-section-title { font-size: 1.5rem; margin: 36px 0 18px; color: #fff; }
+    .cert-section-title span { color: var(--accent); }
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+      margin-bottom: 60px;
+    }
+    .cert-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      cursor: pointer;
+      transition: 0.25s;
+    }
+    .cert-card:hover { border-color: var(--accent); transform: translateY(-4px); }
+    .cert-img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      border: 1px solid var(--border);
+      background: #0b0d0e;
+      display: block;
+    }
+    .cert-tag {
+      display: inline-block;
+      color: var(--accent);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 4px;
+    }
+    .cert-card h3 { font-size: 1.08rem; margin-bottom: 4px; line-height: 1.25; }
+    .cert-card p { color: var(--text-muted); font-size: 0.84rem; }
+
+    /* Lightbox Modal */
+    .cert-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(0, 0, 0, 0.88);
+      backdrop-filter: blur(6px);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .cert-modal.active { display: flex; }
+    .cert-modal-box {
+      position: relative;
+      max-width: 860px;
+      width: 100%;
+      background: #121517;
+      border: 1px solid var(--accent);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+    }
+    .cert-modal-box img { width: 100%; max-height: 78vh; object-fit: contain; border-radius: 8px; }
+    .cert-modal-box p { color: #fff; margin-top: 12px; font-weight: 600; font-size: 0.96rem; }
+    .cert-close {
+      position: absolute;
+      top: -14px;
+      right: -14px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #0b0d0e;
+      border: none;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    @media (max-width: 780px) {
+      .ou-featured { grid-template-columns: 1fr; padding: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="back-bar">
+    <div class="container">
+      <a href="index.html#certificates" class="back-link">← Back to Portfolio</a>
+    </div>
+  </div>
+
+  <section class="certs-hero">
+    <div class="container">
+      <span class="sec-kicker">Credentials &amp; Learning</span>
+      <h1>Certificates &amp; <span>Achievements</span></h1>
+      <p>Verified certifications in AI, Prompt Engineering, Mobile Growth, Cybersecurity, and Psychology — highlighted by The Open University. Click any certificate to view full size.</p>
+    </div>
+  </section>
+
+  <main class="container">
+    <!-- Highlighted Open University Banner -->
+    <div class="ou-featured">
+      <div>
+        <span class="ou-badge">★ Featured • The Open University</span>
+        <h2>Forensic Psychology &amp; Psychology of Cybercrime</h2>
+        <p>Specialized academic certificates awarded by <strong>The Open University</strong> exploring behavioral analysis, cybercrime psychology, and digital forensics context.</p>
+        <div class="ou-actions">
+          <button class="btn-accent" onclick="openCert('cert-forensic-psychology.jpg', 'Forensic Psychology — The Open University')">
+            Forensic Psychology <span class="arrow">&gt;</span>
+          </button>
+          <button class="ou-btn-dark" onclick="openCert('cert-cybercrime.jpg', 'The Psychology of Cybercrime — The Open University')">
+            Psychology of Cybercrime
+          </button>
+        </div>
+      </div>
+      <div class="ou-thumb" onclick="openCert('cert-forensic-psychology.jpg', 'Forensic Psychology — The Open University')">
+        <img src="cert-forensic-psychology.jpg" alt="The Open University Certificate" onerror="this.src='Forensic_psychology.png'; this.onerror=null;" />
+      </div>
+    </div>
+
+    <!-- All Other Certifications Grid -->
+    <h2 class="cert-section-title">All Verified <span>Certifications</span></h2>
+    <div class="cert-grid">
+      <div class="cert-card" onclick="openCert('cert-1-million-prompters.jpg', '1 Million Prompters — Dubai Foundation')">
+        <img src="cert-1-million-prompters.jpg" alt="1 Million Prompters" class="cert-img" onerror="this.style.display='none'" />
+        <span class="cert-tag">AI &amp; Prompting</span>
+        <h3>1 Million Prompters</h3>
+        <p>Dubai Future Foundation</p>
+      </div>
+
+      <div class="cert-card" onclick="openCert('cert-gemini-educator.jpg', 'Gemini Certified Educator')">
+        <img src="cert-gemini-educator.jpg" alt="Gemini Certified Educator" class="cert-img" onerror="this.style.display='none'" />
+        <span class="cert-tag">Google AI</span>
+        <h3>Gemini Certified Educator</h3>
+        <p>Google for Education</p>
+      </div>
+
+      <div class="cert-card" onclick="openCert('cert-gemini-student.jpg', 'Gemini Certified University Student')">
+        <img src="cert-gemini-student.jpg" alt="Gemini Certified University Student" class="cert-img" onerror="this.style.display='none'" />
+        <span class="cert-tag">Google AI</span>
+        <h3>Gemini Certified University Student</h3>
+        <p>Google</p>
+      </div>
+
+      <div class="cert-card" onclick="openCert('cert-generative-ai.jpg', 'Generative AI Certificate')">
+        <img src="cert-generative-ai.jpg" alt="Generative AI Certificate" class="cert-img" onerror="this.style.display='none'" />
+        <span class="cert-tag">AI</span>
+        <h3>Generative AI Certificate</h3>
+        <p>Applied Generative AI</p>
+      </div>
+
+      <div class="cert-card" onclick="openCert('cert-genai-executives.jpg', 'Generative AI for Executives')">
+        <img src="cert-genai-executives.jpg" alt="Generative AI for Executives" class="cert-img" onerror="this.style.display='none'" />
+        <span class="cert-tag">AI Strategy</span>
+        <h3>Generative AI for Executives</h3>
+        <p>Business &amp; Leadership AI</p>
+      </div>
+
+      <div class="cert-card" onclick="openCert('cert-prompt-engineering.jpg', 'Essentials of Prompt Engineering')">
+        <img src="cert-prompt-engineering.jpg" alt="Essentials of Prompt Engineering" class="cert-img" onerror="this.style.display='none'" />
+        <span class="cert-tag">AI &amp; Prompting</span>
+        <h3>Essentials of Prompt Engineering</h3>
+        <p>Prompt Design &amp; Workflows</p>
+      </div>
+
+      <div class="cert-card" onclick="openCert('cert-ml-terminology.jpg', 'Machine Learning — Terminology & Process')">
+        <img src="cert-ml-terminology.jpg" alt="Machine Learning Terminology and Process" class="cert-img" onerror="this.style.display='none'" />
+        <span class="cert-tag">Machine Learning</span>
+        <h3>ML: Terminology &amp; Process</h3>
+        <p>Foundations of ML</p>
+      </div>
+
+      <div class="cert-card" onclick="openCert('cert-apple-ads.jpg', 'Apple Ads Certification')">
+        <img src="cert-apple-ads.jpg" alt="Apple Ads Certification" class="cert-img" onerror="this.style.display='none'" />
+        <span class="cert-tag">Apple Marketing</span>
+        <h3>Apple Ads Certification</h3>
+        <p>App Store Growth &amp; UA</p>
+      </div>
+
+      <div class="cert-card" onclick="openCert('cert-google-ads-apps.jpg', 'Google Ads Apps Certification')">
+        <img src="cert-google-ads-apps.jpg" alt="Google Ads Apps Certification" class="cert-img" onerror="this.style.display='none'" />
+        <span class="cert-tag">Google Marketing</span>
+        <h3>Google Ads Apps Certification</h3>
+        <p>Mobile App Campaigns</p>
+      </div>
+
+      <div class="cert-card" onclick="openCert('cert-google-play.jpg', 'Google Play Academy — Store Listing')">
+        <img src="cert-google-play.jpg" alt="Google Play Academy" class="cert-img" onerror="this.style.display='none'" />
+        <span class="cert-tag">App Store Growth</span>
+        <h3>Google Play Store Listing</h3>
+        <p>Google Play Academy</p>
+      </div>
+
+      <div class="cert-card" onclick="openCert('cert-ga4.jpg', 'Use GA4 with other Tools & Data Sources')">
+        <img src="cert-ga4.jpg" alt="GA4 Certification" class="cert-img" onerror="this.style.display='none'" />
+        <span class="cert-tag">Analytics</span>
+        <h3>GA4 &amp; Data Sources</h3>
+        <p>Google Analytics 4</p>
+      </div>
+
+      <div class="cert-card" onclick="openCert('cert-digital-forensics.jpg', 'Digital Forensics Certificate')">
+        <img src="cert-digital-forensics.jpg" alt="Digital Forensics Certificate" class="cert-img" onerror="this.style.display='none'" />
+        <span class="cert-tag">Cybersecurity</span>
+        <h3>Digital Forensics Certificate</h3>
+        <p>Security &amp; Investigation</p>
+      </div>
+
+      <div class="cert-card" onclick="openCert('cert-arduino.jpg', 'Arduino Certificate')">
+        <img src="cert-arduino.jpg" alt="Arduino Certificate" class="cert-img" onerror="this.style.display='none'" />
+        <span class="cert-tag">Hardware &amp; IoT</span>
+        <h3>Arduino Certificate</h3>
+        <p>Embedded Systems &amp; STEM</p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© 2027 Alaa Kobeissy.</p>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div id="certModal" class="cert-modal" onclick="closeCert()">
+    <div class="cert-modal-box" onclick="event.stopPropagation()">
+      <button class="cert-close" onclick="closeCert()">✕</button>
+      <img id="certModalImg" src="" alt="Certificate Preview" />
+      <p id="certModalTitle"></p>
+    </div>
+  </div>
+
+  <script>
+    function openCert(src, title) {
+      document.getElementById("certModalImg").src = src;
+      document.getElementById("certModalTitle").textContent = title;
+      document.getElementById("certModal").classList.add("active");
+    }
+    function closeCert() {
+      document.getElementById("certModal").classList.remove("active");
+    }
+  </script>
+</body>
+</html>
