@@ -18,7 +18,7 @@
     .certs-hero h1 span { color: var(--accent); }
     .certs-hero p { color: var(--text-muted); max-width: 640px; }
 
-    /* Featured Open University Card */
+    /* Highlighted Bachelor Degree Banner */
     .ou-featured {
       display: grid;
       grid-template-columns: 1.2fr 0.8fr;
@@ -46,22 +46,6 @@
     .ou-featured h2 { font-size: 2rem; margin-bottom: 12px; line-height: 1.15; }
     .ou-featured p { color: var(--text-muted); font-size: 0.96rem; margin-bottom: 22px; }
     .ou-actions { display: flex; flex-wrap: wrap; gap: 12px; }
-    .ou-btn-dark {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: #1c2125;
-      color: #ffffff;
-      border: 1px solid var(--border);
-      padding: 12px 20px;
-      border-radius: 4px;
-      font-weight: 700;
-      font-size: 0.84rem;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: 0.25s;
-    }
-    .ou-btn-dark:hover { background: var(--accent); color: #0b0d0e; border-color: var(--accent); }
     .ou-thumb {
       border-radius: 12px;
       overflow: hidden;
@@ -71,7 +55,7 @@
       transition: 0.25s;
     }
     .ou-thumb:hover { transform: scale(1.02); border-color: var(--accent); }
-    .ou-thumb img { width: 100%; height: 240px; object-fit: cover; display: block; }
+    .ou-thumb img { width: 100%; height: 260px; object-fit: cover; object-position: top; display: block; }
 
     /* Regular Certificates Grid */
     .cert-section-title { font-size: 1.5rem; margin: 36px 0 18px; color: #fff; }
@@ -169,28 +153,27 @@
     <div class="container">
       <span class="sec-kicker">Credentials &amp; Learning</span>
       <h1>Certificates &amp; <span>Achievements</span></h1>
-      <p>Verified certifications in AI, Prompt Engineering, Mobile Growth, Cybersecurity, and Psychology — highlighted by The Open University. Click any certificate to view full size.</p>
+      <p>Academic degree and verified certifications in AI, Prompt Engineering, Mobile Growth, Cybersecurity, and Psychology. Click any certificate to view full size.</p>
     </div>
   </section>
 
   <main class="container">
-    <!-- Highlighted Open University Banner -->
+    <!-- Highlighted Bachelor Degree Banner -->
     <div class="ou-featured">
       <div>
-        <span class="ou-badge">★ Featured • The Open University</span>
-        <h2>Forensic Psychology &amp; Psychology of Cybercrime</h2>
-        <p>Specialized academic certificates awarded by <strong>The Open University</strong> exploring behavioral analysis, cybercrime psychology, and digital forensics context.</p>
+        <span class="ou-badge">★ Academic Degree • First Class Honours</span>
+        <h2>Bachelor of Science in Computing</h2>
+        <p>
+          Awarded with <strong>First Class Honours</strong> by <strong>The Open University</strong> (a validated programme at <strong>The Arab Open University</strong>, July 2014).
+        </p>
         <div class="ou-actions">
-          <button class="btn-accent" onclick="openCert('cert-forensic-psychology.jpg', 'Forensic Psychology — The Open University')">
-            Forensic Psychology <span class="arrow">&gt;</span>
-          </button>
-          <button class="ou-btn-dark" onclick="openCert('cert-cybercrime.jpg', 'The Psychology of Cybercrime — The Open University')">
-            Psychology of Cybercrime
+          <button class="btn-accent" onclick="openCert('open-university-degree.jpg', 'BSc (Hons) in Computing — The Open University (2014)')">
+            View Full Degree <span class="arrow">&gt;</span>
           </button>
         </div>
       </div>
-      <div class="ou-thumb" onclick="openCert('cert-forensic-psychology.jpg', 'Forensic Psychology — The Open University')">
-        <img src="cert-forensic-psychology.jpg" alt="The Open University Certificate" onerror="this.src='Forensic_psychology.png'; this.onerror=null;" />
+      <div class="ou-thumb" onclick="openCert('open-university-degree.jpg', 'BSc (Hons) in Computing — The Open University (2014)')">
+        <img src="open-university-degree.jpg" alt="Bachelor of Science in Computing - The Open University" />
       </div>
     </div>
 
@@ -279,6 +262,20 @@
         <span class="cert-tag">Cybersecurity</span>
         <h3>Digital Forensics Certificate</h3>
         <p>Security &amp; Investigation</p>
+      </div>
+
+      <div class="cert-card" onclick="openCert('cert-cybercrime.jpg', 'The Psychology of Cybercrime')">
+        <img src="cert-cybercrime.jpg" alt="The Psychology of Cybercrime" class="cert-img" onerror="this.style.display='none'" />
+        <span class="cert-tag">Cybersecurity</span>
+        <h3>The Psychology of Cybercrime</h3>
+        <p>Behavioral &amp; Cyber Security</p>
+      </div>
+
+      <div class="cert-card" onclick="openCert('cert-forensic-psychology.jpg', 'Forensic Psychology Certificate')">
+        <img src="cert-forensic-psychology.jpg" alt="Forensic Psychology Certificate" class="cert-img" onerror="this.src='Forensic_psychology.png'; this.onerror=null;" />
+        <span class="cert-tag">Psychology &amp; Security</span>
+        <h3>Forensic Psychology</h3>
+        <p>Behavioral Analysis</p>
       </div>
 
       <div class="cert-card" onclick="openCert('cert-arduino.jpg', 'Arduino Certificate')">
