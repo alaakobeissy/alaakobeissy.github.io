@@ -28,15 +28,9 @@
 
     /* Play Store Style Screenshots Carousel */
     .gallery-section { padding: 36px 0 20px; }
-    .gallery-title {
-      font-size: 1.35rem;
-      margin-bottom: 16px;
-      color: #fff;
-    }
+    .gallery-title { font-size: 1.35rem; margin-bottom: 16px; color: #fff; }
     .gallery-title span { color: var(--accent); }
-    .gallery-wrapper {
-      position: relative;
-    }
+    .gallery-wrapper { position: relative; }
     .gallery-track {
       display: flex;
       gap: 18px;
@@ -62,16 +56,8 @@
       cursor: zoom-in;
       transition: transform 0.25s ease, border-color 0.25s ease;
     }
-    .gallery-slide:hover {
-      transform: translateY(-5px);
-      border-color: var(--accent);
-    }
-    .gallery-slide img {
-      width: 100%;
-      height: 490px;
-      object-fit: cover;
-      display: block;
-    }
+    .gallery-slide:hover { transform: translateY(-5px); border-color: var(--accent); }
+    .gallery-slide img { width: 100%; height: 490px; object-fit: cover; display: block; }
     .gallery-nav {
       position: absolute;
       top: 46%;
@@ -95,10 +81,27 @@
     .gallery-prev { left: -12px; }
     .gallery-next { right: -12px; }
 
+    /* Tech Stack Chips */
+    .stack-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .stack-chip {
+      background: #161a1d;
+      border: 1px solid var(--border);
+      color: #fff;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
     /* Details Cards */
     .details-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
       gap: 22px;
       margin: 28px 0 60px;
     }
@@ -108,9 +111,11 @@
       border-radius: 12px;
       padding: 24px;
     }
-    .detail-card h3 { color: var(--accent); font-size: 1.15rem; margin-bottom: 10px; }
+    .detail-card h3 { color: var(--accent); font-size: 1.15rem; margin-bottom: 12px; }
     .detail-card p, .detail-card li { color: var(--text-muted); font-size: 0.92rem; line-height: 1.65; }
     .detail-card ul { padding-left: 18px; margin: 0; }
+    .detail-card li { margin-bottom: 8px; }
+    .detail-card li strong { color: #fff; }
 
     /* Lightbox Modal */
     .shot-modal {
@@ -125,12 +130,7 @@
       padding: 20px;
     }
     .shot-modal.active { display: flex; }
-    .shot-modal img {
-      max-height: 88vh;
-      max-width: 92vw;
-      border-radius: 14px;
-      border: 1px solid var(--accent);
-    }
+    .shot-modal img { max-height: 88vh; max-width: 92vw; border-radius: 14px; border: 1px solid var(--accent); }
     .shot-close {
       position: absolute;
       top: 20px;
@@ -206,7 +206,7 @@
     document.title = `${p.title} | Alaa Kobeissy`;
     document.getElementById("projTag").textContent = p.tag || "Flutter App";
     document.getElementById("projTitle").textContent = p.title;
-    document.getElementById("projDesc").textContent = p.fullDesc || p.shortDesc || "";
+    document.getElementById("projDesc").textContent = p.fullDesc || p.overview || p.shortDesc || "";
 
     // 4 PNG screenshots per project from screenshots/<id>/1.png ... 4.png
     const shots = (p.gallery && p.gallery.length)
@@ -229,25 +229,57 @@
       </div>
     `).join("");
 
-    // Render optional details if present in projects-data.js
+    // Smart formatter for feature items (handles both string and object)
+    function formatFeature(f) {
+      if (typeof f === "string") return `<li>${f}</li>`;
+      if (f && typeof f === "object") {
+        const title = f.title || f.name || f.heading || "";
+        const desc = f.desc || f.description || f.text || f.detail || "";
+        if (title && desc) return `<li><strong>${title}:</strong> ${desc}</li>`;
+        if (title) return `<li><strong>${title}</strong></li>`;
+        if (desc) return `<li>${desc}</li>`;
+        return `<li>${Object.values(f).filter(v => typeof v === "string").join(" — ")}</li>`;
+      }
+      return "";
+    }
+
+    // Smart formatter for stack (handles array or comma-separated string)
+    const stackItems = Array.isArray(p.stack)
+      ? p.stack
+      : (typeof p.stack === "string" ? p.stack.split(",").map(s => s.trim()).filter(Boolean) : []);
+
     const detailsEl = document.getElementById("projectDetails");
     let detailsHtml = "";
-    if (p.role || p.stack) {
+
+    if (p.role || stackItems.length) {
       detailsHtml += `
         <div class="detail-card">
           <h3>Role &amp; Tech Stack</h3>
-          <p>${p.role ? `<strong>Role:</strong> ${p.role}<br/>` : ""}${p.stack ? `<strong>Stack:</strong> ${p.stack}` : ""}</p>
+          ${p.role ? `<p style="margin-bottom:10px;"><strong>Role:</strong> ${p.role}</p>` : ""}
+          ${stackItems.length ? `<div class="stack-chips">${stackItems.map(s => `<span class="stack-chip">${s}</span>`).join("")}</div>` : ""}
         </div>
       `;
     }
+
     if (p.features && p.features.length) {
       detailsHtml += `
         <div class="detail-card">
           <h3>Key Features</h3>
-          <ul>${p.features.map(f => `<li>${f}</li>`).join("")}</ul>
+          <ul>${p.features.map(formatFeature).join("")}</ul>
         </div>
       `;
     }
+
+    if (p.challenge || p.solution) {
+      detailsHtml += `
+        <div class="detail-card">
+          <h3>Challenge &amp; Solution</h3>
+          ${p.challenge ? `<p style="margin-bottom:10px;"><strong>Challenge:</strong> ${p.challenge}</p>` : ""}
+          ${p.solution ? `<p><strong>Solution:</strong> ${p.solution}</p>` : ""}
+        </div>
+      `;
+    }
+
     detailsEl.innerHTML = detailsHtml;
 
     function scrollGallery(direction) {
