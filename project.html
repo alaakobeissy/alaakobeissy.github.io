@@ -9,40 +9,129 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
   <style>
-    .proj-hero {
-      padding: 44px 0 32px;
-      border-bottom: 1px solid var(--border);
-      background: radial-gradient(circle at 80% 20%, rgba(201, 243, 29, 0.08), transparent 45%);
+    .showcase-wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+    /* Hero Header */
+    .app-hero { padding: 40px 0 28px; }
+    .app-hero-top {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
     }
-    .proj-tag {
-      display: inline-block;
+    .app-logo {
+      width: 92px;
+      height: 92px;
+      border-radius: 22px;
+      object-fit: contain;
+      background: #ffffff;
+      padding: 8px;
+      border: 2px solid var(--accent);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+      flex-shrink: 0;
+    }
+    .app-hero-info h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      margin: 0 0 4px;
+      line-height: 1.1;
+    }
+    .app-subtitle-author {
       color: var(--accent);
-      font-size: 0.78rem;
       font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+      display: block;
+    }
+    .app-hero-info p {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      margin: 0 0 14px;
+    }
+    .app-hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent);
+      color: #0b0d0e;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.84rem;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+    .btn-pill:hover { opacity: 0.9; transform: translateY(-2px); }
+
+    /* Stats Strip */
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 18px 0;
+      gap: 12px;
+      text-align: center;
+    }
+    .stat-cell {
+      border-right: 1px solid var(--border);
+      padding: 0 10px;
+    }
+    .stat-cell:last-child { border-right: none; }
+    .stat-label {
+      font-size: 0.7rem;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      margin-bottom: 8px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
     }
-    .proj-hero h1 { font-size: clamp(2rem, 4vw, 3.2rem); margin-bottom: 10px; }
-    .proj-hero p { color: var(--text-muted); max-width: 720px; font-size: 1rem; }
+    .stat-value {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: #fff;
+    }
 
-    /* Play Store Style Screenshots Carousel */
-    .gallery-section { padding: 36px 0 20px; }
-    .gallery-title { font-size: 1.35rem; margin-bottom: 16px; color: #fff; }
-    .gallery-title span { color: var(--accent); }
-    .gallery-wrapper { position: relative; }
+    /* Section Headings */
+    .sec-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 42px 0 18px;
+    }
+    .sec-title-row h2 { font-size: 1.5rem; margin: 0; color: #fff; }
+    .sec-title-row h2 span { color: var(--accent); }
+    .carousel-arrows { display: flex; gap: 8px; }
+    .arrow-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #161a1d;
+      border: 1px solid var(--border);
+      color: var(--accent);
+      font-size: 1.2rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.2s;
+    }
+    .arrow-btn:hover { background: var(--accent); color: #0b0d0e; border-color: var(--accent); }
+
+    /* Screenshots Carousel */
     .gallery-track {
       display: flex;
       gap: 18px;
       overflow-x: auto;
       scroll-snap-type: x mandatory;
       scroll-behavior: smooth;
-      padding: 10px 4px 20px;
+      padding: 6px 2px 18px;
       scrollbar-width: thin;
-      scrollbar-color: var(--accent) #1a1e21;
+      scrollbar-color: var(--accent) #161a1d;
     }
-    .gallery-track::-webkit-scrollbar { height: 7px; }
-    .gallery-track::-webkit-scrollbar-track { background: #1a1e21; border-radius: 99px; }
+    .gallery-track::-webkit-scrollbar { height: 6px; }
+    .gallery-track::-webkit-scrollbar-track { background: #161a1d; border-radius: 99px; }
     .gallery-track::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 99px; }
     .gallery-slide {
       flex: 0 0 auto;
@@ -51,71 +140,173 @@
       border-radius: 16px;
       overflow: hidden;
       border: 1px solid var(--border);
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
       background: #0b0d0e;
       cursor: zoom-in;
-      transition: transform 0.25s ease, border-color 0.25s ease;
+      transition: 0.25s;
     }
-    .gallery-slide:hover { transform: translateY(-5px); border-color: var(--accent); }
+    .gallery-slide:hover { transform: translateY(-4px); border-color: var(--accent); }
     .gallery-slide img { width: 100%; height: 490px; object-fit: cover; display: block; }
-    .gallery-nav {
-      position: absolute;
-      top: 46%;
-      transform: translateY(-50%);
+
+    /* Two-column layouts */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      margin-top: 42px;
+    }
+    .about-text p { color: var(--text-muted); font-size: 0.96rem; line-height: 1.75; margin: 0 0 14px; }
+
+    /* What I built Box */
+    .built-box {
+      background: #14181b;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+    .built-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .built-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .built-item:first-child { padding-top: 0; }
+    .check-badge {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #0b0d0e;
+      font-weight: 900;
+      font-size: 0.78rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .built-item h4 { margin: 0 0 2px; font-size: 0.95rem; color: #fff; }
+    .built-item p { margin: 0; font-size: 0.84rem; color: var(--text-muted); }
+
+    /* Features 3-Column Grid */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 14px;
+    }
+    .feat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      transition: 0.2s;
+    }
+    .feat-card:hover { border-color: var(--accent); }
+    .feat-icon {
       width: 42px;
       height: 42px;
-      border-radius: 50%;
-      background: rgba(11, 13, 14, 0.88);
-      color: var(--accent);
-      border: 1px solid var(--accent);
-      font-size: 1.3rem;
-      font-weight: 800;
-      cursor: pointer;
-      z-index: 10;
+      border-radius: 10px;
+      background: rgba(201, 243, 29, 0.1);
+      border: 1px solid rgba(201, 243, 29, 0.25);
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: 0.2s;
+      font-size: 1.2rem;
+      flex-shrink: 0;
     }
-    .gallery-nav:hover { background: var(--accent); color: #0b0d0e; }
-    .gallery-prev { left: -12px; }
-    .gallery-next { right: -12px; }
+    .feat-card h4 { margin: 0 0 2px; font-size: 0.95rem; color: #fff; }
+    .feat-card p { margin: 0; font-size: 0.82rem; color: var(--text-muted); }
 
-    /* Tech Stack Chips */
-    .stack-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 10px;
+    /* Behind the scenes (Challenge & Solution) */
+    .bts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
     }
+    .bts-card {
+      background: #14181b;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+    .bts-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+    }
+    .bts-label.challenge { color: #ff5f56; }
+    .bts-label.solution { color: #27c93f; margin-top: 16px; }
+    .bts-card p { margin: 0; color: #e2e8f0; font-size: 0.92rem; line-height: 1.6; }
+
+    /* Built with Chips & Info Table */
+    .stack-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
     .stack-chip {
       background: #161a1d;
       border: 1px solid var(--border);
       color: #fff;
-      padding: 6px 14px;
+      padding: 7px 14px;
       border-radius: 999px;
       font-size: 0.82rem;
       font-weight: 600;
     }
+    .info-table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+    .info-table tr { border-bottom: 1px solid var(--border); }
+    .info-table tr:last-child { border-bottom: none; }
+    .info-table td { padding: 12px 0; font-size: 0.9rem; }
+    .info-table td:first-child { color: var(--text-muted); }
+    .info-table td:last-child { color: #fff; font-weight: 700; text-align: right; }
 
-    /* Details Cards */
-    .details-grid {
+    /* More Apps */
+    .more-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 22px;
-      margin: 28px 0 60px;
+      gap: 16px;
+      margin-bottom: 64px;
     }
-    .detail-card {
+    .more-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 24px;
+      border-radius: 14px;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      text-decoration: none;
+      transition: 0.2s;
     }
-    .detail-card h3 { color: var(--accent); font-size: 1.15rem; margin-bottom: 12px; }
-    .detail-card p, .detail-card li { color: var(--text-muted); font-size: 0.92rem; line-height: 1.65; }
-    .detail-card ul { padding-left: 18px; margin: 0; }
-    .detail-card li { margin-bottom: 8px; }
-    .detail-card li strong { color: #fff; }
+    .more-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+    .more-left { display: flex; align-items: center; gap: 14px; min-width: 0; }
+    .more-logo {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      background: #fff;
+      object-fit: contain;
+      padding: 4px;
+      flex-shrink: 0;
+    }
+    .more-card h4 { margin: 0 0 2px; font-size: 1rem; color: #fff; }
+    .more-card p { margin: 0; font-size: 0.8rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px; }
+    .view-pill {
+      background: #161a1d;
+      color: var(--accent);
+      border: 1px solid var(--border);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
 
     /* Lightbox Modal */
     .shot-modal {
@@ -146,11 +337,9 @@
       cursor: pointer;
     }
 
-    @media (max-width: 640px) {
-      .gallery-slide { width: 215px; }
-      .gallery-slide img { height: 430px; }
-      .gallery-prev { left: 4px; }
-      .gallery-next { right: 4px; }
+    @media (max-width: 820px) {
+      .two-col { grid-template-columns: 1fr; gap: 24px; }
+      .stat-cell { border-right: none; }
     }
   </style>
 </head>
@@ -162,27 +351,76 @@
     </div>
   </div>
 
-  <section class="proj-hero">
-    <div class="container">
-      <span class="proj-tag" id="projTag">Mobile App</span>
-      <h1 id="projTitle">Loading...</h1>
-      <p id="projDesc"></p>
-    </div>
-  </section>
+  <main class="showcase-wrap">
+    <!-- Hero -->
+    <section class="app-hero">
+      <div class="app-hero-top">
+        <img id="projLogo" class="app-logo" src="" alt="App Logo" style="display:none;" onerror="this.style.display='none'" />
+        <div class="app-hero-info">
+          <h1 id="projTitle">Loading...</h1>
+          <span class="app-subtitle-author">Alaa Kobeissy • Senior Flutter Developer</span>
+          <p id="projShortDesc"></p>
+          <div class="app-hero-actions" id="projActions"></div>
+        </div>
+      </div>
 
-  <main class="container">
-    <!-- Play Store Style Carousel -->
-    <section class="gallery-section">
-      <h2 class="gallery-title">App <span>Screenshots</span></h2>
-      <div class="gallery-wrapper">
-        <button class="gallery-nav gallery-prev" onclick="scrollGallery(-1)" aria-label="Previous">‹</button>
-        <div class="gallery-track" id="projectGallery"></div>
-        <button class="gallery-nav gallery-next" onclick="scrollGallery(1)" aria-label="Next">›</button>
+      <!-- Quick Stats Strip -->
+      <div class="stats-strip" id="statsStrip"></div>
+    </section>
+
+    <!-- Screenshots Carousel -->
+    <section>
+      <div class="sec-title-row">
+        <h2>Preview</h2>
+        <div class="carousel-arrows">
+          <button class="arrow-btn" onclick="scrollGallery(-1)" aria-label="Previous">‹</button>
+          <button class="arrow-btn" onclick="scrollGallery(1)" aria-label="Next">›</button>
+        </div>
+      </div>
+      <div class="gallery-track" id="projectGallery"></div>
+    </section>
+
+    <!-- About + What I built -->
+    <section class="two-col" id="aboutSection">
+      <div class="about-text">
+        <h2 style="font-size:1.5rem; margin:0 0 14px;">About this app</h2>
+        <div id="projAbout"></div>
+      </div>
+      <div id="whatIBuiltWrap" style="display:none;">
+        <h2 style="font-size:1.5rem; margin:0 0 14px;">What I built</h2>
+        <div class="built-box" id="whatIBuiltList"></div>
       </div>
     </section>
 
-    <!-- Project Overview / Features -->
-    <div class="details-grid" id="projectDetails"></div>
+    <!-- Features -->
+    <section id="featuresSection" style="display:none;">
+      <div class="sec-title-row"><h2>Features</h2></div>
+      <div class="features-grid" id="featuresGrid"></div>
+    </section>
+
+    <!-- Behind the scenes -->
+    <section id="btsSection" style="display:none;">
+      <div class="sec-title-row"><h2>Behind the scenes</h2></div>
+      <div class="bts-grid" id="btsGrid"></div>
+    </section>
+
+    <!-- Built with + Information -->
+    <section class="two-col" style="margin-bottom: 12px;">
+      <div>
+        <h2 style="font-size:1.4rem; margin:0;">Built with</h2>
+        <div class="stack-chips" id="stackChips"></div>
+      </div>
+      <div>
+        <h2 style="font-size:1.4rem; margin:0;">Information</h2>
+        <table class="info-table" id="infoTable"></table>
+      </div>
+    </section>
+
+    <!-- More Apps -->
+    <section id="moreAppsSection">
+      <div class="sec-title-row"><h2>More apps by <span>Alaa</span></h2></div>
+      <div class="more-grid" id="moreGrid"></div>
+    </section>
   </main>
 
   <footer>
@@ -191,10 +429,10 @@
     </div>
   </footer>
 
-  <!-- Lightbox Modal -->
+  <!-- Lightbox -->
   <div id="shotModal" class="shot-modal" onclick="closeShot()">
     <button class="shot-close" onclick="closeShot()">✕</button>
-    <img id="shotModalImg" src="" alt="App Screenshot" onclick="event.stopPropagation()" />
+    <img id="shotModalImg" src="" alt="Screenshot Preview" onclick="event.stopPropagation()" />
   </div>
 
   <script src="projects-data.js"></script>
@@ -204,11 +442,42 @@
     const p = PROJECTS.find(item => item.id === id) || PROJECTS[0];
 
     document.title = `${p.title} | Alaa Kobeissy`;
-    document.getElementById("projTag").textContent = p.tag || "Flutter App";
     document.getElementById("projTitle").textContent = p.title;
-    document.getElementById("projDesc").textContent = p.fullDesc || p.overview || p.shortDesc || "";
+    document.getElementById("projShortDesc").textContent = p.shortDesc || "";
 
-    // 4 PNG screenshots per project from screenshots/<id>/1.png ... 4.png
+    // Logo
+    const logoSrc = p.logo || p.icon || p.appIcon;
+    if (logoSrc) {
+      const logoEl = document.getElementById("projLogo");
+      logoEl.src = logoSrc;
+      logoEl.alt = `${p.title} Logo`;
+      logoEl.style.display = "block";
+    }
+
+    // Optional Action Link (GitHub / Live Demo / Store)
+    const actionsEl = document.getElementById("projActions");
+    if (p.link || p.github) {
+      const url = p.link || p.github;
+      const label = p.github ? "GitHub ↗" : "View App ↗";
+      actionsEl.innerHTML = `<a href="${url}" target="_blank" class="btn-pill">${label}</a>`;
+    }
+
+    // Quick Stats Strip
+    const stats = [
+      { label: "Apps", value: p.apps || "Mobile App" },
+      { label: "Platforms", value: p.platforms || "Android · iOS" },
+      { label: "Language", value: p.language || "AR · EN" },
+      { label: "My Role", value: p.role || "Flutter Dev" },
+      { label: "Year", value: p.year || "2026" }
+    ];
+    document.getElementById("statsStrip").innerHTML = stats.map(s => `
+      <div class="stat-cell">
+        <div class="stat-label">${s.label}</div>
+        <div class="stat-value">${s.value}</div>
+      </div>
+    `).join("");
+
+    // Carousel Screenshots
     const shots = (p.gallery && p.gallery.length)
       ? p.gallery
       : [
@@ -217,81 +486,107 @@
           `screenshots/${p.id}/3.png`,
           `screenshots/${p.id}/4.png`
         ];
-
     const galleryEl = document.getElementById("projectGallery");
     galleryEl.innerHTML = shots.map((src, i) => `
       <div class="gallery-slide" onclick="openShot('${src}')">
-        <img
-          src="${src}"
-          alt="${p.title} screenshot ${i + 1}"
-          onerror="this.closest('.gallery-slide').style.display='none'"
-        />
+        <img src="${src}" alt="${p.title} screenshot ${i + 1}" onerror="this.closest('.gallery-slide').style.display='none'" />
       </div>
     `).join("");
 
-    // Smart formatter for feature items (handles both string and object)
-    function formatFeature(f) {
-      if (typeof f === "string") return `<li>${f}</li>`;
-      if (f && typeof f === "object") {
-        const title = f.title || f.name || f.heading || "";
-        const desc = f.desc || f.description || f.text || f.detail || "";
-        if (title && desc) return `<li><strong>${title}:</strong> ${desc}</li>`;
-        if (title) return `<li><strong>${title}</strong></li>`;
-        if (desc) return `<li>${desc}</li>`;
-        return `<li>${Object.values(f).filter(v => typeof v === "string").join(" — ")}</li>`;
-      }
-      return "";
+    // About this app
+    const aboutText = p.fullDesc || p.overview || p.shortDesc || "";
+    document.getElementById("projAbout").innerHTML = aboutText
+      .split("\n")
+      .filter(Boolean)
+      .map(line => `<p>${line}</p>`).join("");
+
+    // What I built
+    if (p.whatIBuilt && p.whatIBuilt.length) {
+      document.getElementById("whatIBuiltWrap").style.display = "block";
+      document.getElementById("whatIBuiltList").innerHTML = p.whatIBuilt.map(item => `
+        <div class="built-item">
+          <span class="check-badge">✓</span>
+          <div>
+            <h4>${item.title}</h4>
+            <p>${item.desc || ""}</p>
+          </div>
+        </div>
+      `).join("");
     }
 
-    // Smart formatter for stack (handles array or comma-separated string)
+    // Features Grid (handles strings & objects)
+    if (p.features && p.features.length) {
+      document.getElementById("featuresSection").style.display = "block";
+      document.getElementById("featuresGrid").innerHTML = p.features.map(f => {
+        if (typeof f === "string") {
+          return `<div class="feat-card"><div class="feat-icon">✦</div><div><h4>${f}</h4></div></div>`;
+        }
+        const icon = f.icon || "✦";
+        const title = f.title || f.name || "";
+        const desc = f.desc || f.description || f.text || "";
+        return `
+          <div class="feat-card">
+            <div class="feat-icon">${icon}</div>
+            <div>
+              <h4>${title}</h4>
+              ${desc ? `<p>${desc}</p>` : ""}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // Behind the scenes (Challenge & Solution)
+    if (p.challenges && p.challenges.length) {
+      document.getElementById("btsSection").style.display = "block";
+      document.getElementById("btsGrid").innerHTML = p.challenges.map(c => `
+        <div class="bts-card">
+          <div class="bts-label challenge">● CHALLENGE</div>
+          <p>${c.challenge}</p>
+          <div class="bts-label solution">● SOLUTION</div>
+          <p>${c.solution}</p>
+        </div>
+      `).join("");
+    }
+
+    // Built with chips
     const stackItems = Array.isArray(p.stack)
       ? p.stack
       : (typeof p.stack === "string" ? p.stack.split(",").map(s => s.trim()).filter(Boolean) : []);
+    document.getElementById("stackChips").innerHTML = stackItems.map(s => `<span class="stack-chip">${s}</span>`).join("");
 
-    const detailsEl = document.getElementById("projectDetails");
-    let detailsHtml = "";
+    // Information Table
+    const infoRows = [
+      ["Category", p.tag || "Mobile App"],
+      ["Type", p.type || "Freelance Project"],
+      ["Apps", p.apps || "iOS & Android"],
+      ["Year", p.year || "2026"]
+    ];
+    document.getElementById("infoTable").innerHTML = infoRows.map(([k, v]) => `
+      <tr><td>${k}</td><td>${v}</td></tr>
+    `).join("");
 
-    if (p.role || stackItems.length) {
-      detailsHtml += `
-        <div class="detail-card">
-          <h3>Role &amp; Tech Stack</h3>
-          ${p.role ? `<p style="margin-bottom:10px;"><strong>Role:</strong> ${p.role}</p>` : ""}
-          ${stackItems.length ? `<div class="stack-chips">${stackItems.map(s => `<span class="stack-chip">${s}</span>`).join("")}</div>` : ""}
+    // More apps by Alaa (2 other projects)
+    const others = PROJECTS.filter(item => item.id !== p.id).slice(0, 2);
+    document.getElementById("moreGrid").innerHTML = others.map(o => `
+      <a href="project.html?id=${o.id}" class="more-card">
+        <div class="more-left">
+          <img src="${o.logo || o.icon || o.image}" alt="${o.title}" class="more-logo" />
+          <div>
+            <h4>${o.title}</h4>
+            <p>${o.shortDesc || ""}</p>
+          </div>
         </div>
-      `;
-    }
+        <span class="view-pill">View</span>
+      </a>
+    `).join("");
 
-    if (p.features && p.features.length) {
-      detailsHtml += `
-        <div class="detail-card">
-          <h3>Key Features</h3>
-          <ul>${p.features.map(formatFeature).join("")}</ul>
-        </div>
-      `;
-    }
-
-    if (p.challenge || p.solution) {
-      detailsHtml += `
-        <div class="detail-card">
-          <h3>Challenge &amp; Solution</h3>
-          ${p.challenge ? `<p style="margin-bottom:10px;"><strong>Challenge:</strong> ${p.challenge}</p>` : ""}
-          ${p.solution ? `<p><strong>Solution:</strong> ${p.solution}</p>` : ""}
-        </div>
-      `;
-    }
-
-    detailsEl.innerHTML = detailsHtml;
-
-    function scrollGallery(direction) {
-      galleryEl.scrollBy({ left: direction * 270, behavior: "smooth" });
-    }
+    function scrollGallery(dir) { galleryEl.scrollBy({ left: dir * 270, behavior: "smooth" }); }
     function openShot(src) {
       document.getElementById("shotModalImg").src = src;
       document.getElementById("shotModal").classList.add("active");
     }
-    function closeShot() {
-      document.getElementById("shotModal").classList.remove("active");
-    }
+    function closeShot() { document.getElementById("shotModal").classList.remove("active"); }
   </script>
 </body>
 </html>
