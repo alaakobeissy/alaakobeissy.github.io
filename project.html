@@ -10,9 +10,20 @@
   <link rel="stylesheet" href="style.css" />
   <style>
     .showcase-wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+/* Hero Header */
+    .app-hero {
+      display: block !important;
+      padding: 40px 0 28px !important;
+      background: transparent !important;
+    }
+    .app-hero-info h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      margin: 0 0 4px;
+      line-height: 1.1;
+      color: #ffffff !important;
+    }
 
-    /* Hero Header */
-    .app-hero { padding: 40px 0 28px; }
+ 
     .app-hero-top {
       display: flex;
       align-items: center;
@@ -46,11 +57,7 @@
       justify-content: center;
       flex-shrink: 0;
     }
-    .app-hero-info h1 {
-      font-size: clamp(2rem, 4vw, 3rem);
-      margin: 0 0 4px;
-      line-height: 1.1;
-    }
+  
     .app-subtitle-author {
       color: var(--accent);
       font-weight: 700;
