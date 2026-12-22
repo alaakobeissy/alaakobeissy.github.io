@@ -31,6 +31,21 @@
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
       flex-shrink: 0;
     }
+    .app-logo-fallback {
+      width: 92px;
+      height: 92px;
+      border-radius: 22px;
+      background: #161a1d;
+      border: 2px solid var(--accent);
+      color: var(--accent);
+      font-family: 'Oswald', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
     .app-hero-info h1 {
       font-size: clamp(2rem, 4vw, 3rem);
       margin: 0 0 4px;
@@ -46,25 +61,11 @@
     .app-hero-info p {
       color: var(--text-muted);
       font-size: 0.98rem;
-      margin: 0 0 14px;
+      margin: 0;
+      max-width: 720px;
     }
-    .app-hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
-    .btn-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--accent);
-      color: #0b0d0e;
-      padding: 8px 18px;
-      border-radius: 999px;
-      font-weight: 800;
-      font-size: 0.84rem;
-      text-decoration: none;
-      transition: 0.2s;
-    }
-    .btn-pill:hover { opacity: 0.9; transform: translateY(-2px); }
 
-    /* Stats Strip */
+    /* Stats Strip (meta) */
     .stats-strip {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
@@ -355,16 +356,16 @@
     <!-- Hero -->
     <section class="app-hero">
       <div class="app-hero-top">
-        <img id="projLogo" class="app-logo" src="" alt="App Logo" style="display:none;" onerror="this.style.display='none'" />
+        <img id="projLogo" class="app-logo" src="" alt="App Logo" style="display:none;" onerror="this.style.display='none'; document.getElementById('projLogoFallback').style.display='flex';" />
+        <div id="projLogoFallback" class="app-logo-fallback" style="display:none;"></div>
         <div class="app-hero-info">
           <h1 id="projTitle">Loading...</h1>
           <span class="app-subtitle-author">Alaa Kobeissy • Senior Flutter Developer</span>
-          <p id="projShortDesc"></p>
-          <div class="app-hero-actions" id="projActions"></div>
+          <p id="projSubtitle"></p>
         </div>
       </div>
 
-      <!-- Quick Stats Strip -->
+      <!-- Quick Stats Strip (meta) -->
       <div class="stats-strip" id="statsStrip"></div>
     </section>
 
@@ -443,49 +444,36 @@
 
     document.title = `${p.title} | Alaa Kobeissy`;
     document.getElementById("projTitle").textContent = p.title;
-    document.getElementById("projShortDesc").textContent = p.shortDesc || "";
+    document.getElementById("projSubtitle").textContent = p.subtitle || p.shortDesc || "";
 
-    // Logo
-    const logoSrc = p.logo || p.icon || p.appIcon;
-    if (logoSrc) {
+    // Logo with fallback to icon text
+    const logoFallback = document.getElementById("projLogoFallback");
+    logoFallback.textContent = p.icon || p.title.charAt(0);
+    if (p.logo) {
       const logoEl = document.getElementById("projLogo");
-      logoEl.src = logoSrc;
+      logoEl.src = p.logo;
       logoEl.alt = `${p.title} Logo`;
       logoEl.style.display = "block";
+    } else {
+      logoFallback.style.display = "flex";
     }
 
-    // Optional Action Link (GitHub / Live Demo / Store)
-    const actionsEl = document.getElementById("projActions");
-    if (p.link || p.github) {
-      const url = p.link || p.github;
-      const label = p.github ? "GitHub ↗" : "View App ↗";
-      actionsEl.innerHTML = `<a href="${url}" target="_blank" class="btn-pill">${label}</a>`;
-    }
-
-    // Quick Stats Strip
-    const stats = [
-      { label: "Apps", value: p.apps || "Mobile App" },
-      { label: "Platforms", value: p.platforms || "Android · iOS" },
-      { label: "Language", value: p.language || "AR · EN" },
-      { label: "My Role", value: p.role || "Flutter Dev" },
-      { label: "Year", value: p.year || "2026" }
-    ];
-    document.getElementById("statsStrip").innerHTML = stats.map(s => `
+    // Quick Stats Strip (uses p.meta)
+    const metaItems = p.meta || [];
+    document.getElementById("statsStrip").innerHTML = metaItems.map(m => `
       <div class="stat-cell">
-        <div class="stat-label">${s.label}</div>
-        <div class="stat-value">${s.value}</div>
+        <div class="stat-label">${m.label}</div>
+        <div class="stat-value">${m.val}</div>
       </div>
     `).join("");
 
-    // Carousel Screenshots
-    const shots = (p.gallery && p.gallery.length)
-      ? p.gallery
-      : [
-          `screenshots/${p.id}/1.png`,
-          `screenshots/${p.id}/2.png`,
-          `screenshots/${p.id}/3.png`,
-          `screenshots/${p.id}/4.png`
-        ];
+    // Play Store Carousel: screenshots/<id>/1.png ... 4.png
+    const shots = [
+      `screenshots/${p.id}/1.png`,
+      `screenshots/${p.id}/2.png`,
+      `screenshots/${p.id}/3.png`,
+      `screenshots/${p.id}/4.png`
+    ];
     const galleryEl = document.getElementById("projectGallery");
     galleryEl.innerHTML = shots.map((src, i) => `
       <div class="gallery-slide" onclick="openShot('${src}')">
@@ -493,77 +481,62 @@
       </div>
     `).join("");
 
-    // About this app
-    const aboutText = p.fullDesc || p.overview || p.shortDesc || "";
+    // About this app (uses p.about)
+    const aboutText = p.about || p.fullDesc || p.shortDesc || "";
     document.getElementById("projAbout").innerHTML = aboutText
       .split("\n")
       .filter(Boolean)
       .map(line => `<p>${line}</p>`).join("");
 
-    // What I built
-    if (p.whatIBuilt && p.whatIBuilt.length) {
+    // What I built (uses p.built with { t, d })
+    if (p.built && p.built.length) {
       document.getElementById("whatIBuiltWrap").style.display = "block";
-      document.getElementById("whatIBuiltList").innerHTML = p.whatIBuilt.map(item => `
+      document.getElementById("whatIBuiltList").innerHTML = p.built.map(item => `
         <div class="built-item">
           <span class="check-badge">✓</span>
           <div>
-            <h4>${item.title}</h4>
-            <p>${item.desc || ""}</p>
+            <h4>${item.t || item.title || ""}</h4>
+            <p>${item.d || item.desc || ""}</p>
           </div>
         </div>
       `).join("");
     }
 
-    // Features Grid (handles strings & objects)
+    // Features Grid (uses p.features with { icon, t, d })
     if (p.features && p.features.length) {
       document.getElementById("featuresSection").style.display = "block";
-      document.getElementById("featuresGrid").innerHTML = p.features.map(f => {
-        if (typeof f === "string") {
-          return `<div class="feat-card"><div class="feat-icon">✦</div><div><h4>${f}</h4></div></div>`;
-        }
-        const icon = f.icon || "✦";
-        const title = f.title || f.name || "";
-        const desc = f.desc || f.description || f.text || "";
-        return `
-          <div class="feat-card">
-            <div class="feat-icon">${icon}</div>
-            <div>
-              <h4>${title}</h4>
-              ${desc ? `<p>${desc}</p>` : ""}
-            </div>
+      document.getElementById("featuresGrid").innerHTML = p.features.map(f => `
+        <div class="feat-card">
+          <div class="feat-icon">${f.icon || "✦"}</div>
+          <div>
+            <h4>${f.t || f.title || ""}</h4>
+            ${(f.d || f.desc) ? `<p>${f.d || f.desc}</p>` : ""}
           </div>
-        `;
-      }).join("");
+        </div>
+      `).join("");
     }
 
-    // Behind the scenes (Challenge & Solution)
+    // Behind the scenes (uses p.challenges with { ch, sol })
     if (p.challenges && p.challenges.length) {
       document.getElementById("btsSection").style.display = "block";
       document.getElementById("btsGrid").innerHTML = p.challenges.map(c => `
         <div class="bts-card">
           <div class="bts-label challenge">● CHALLENGE</div>
-          <p>${c.challenge}</p>
+          <p>${c.ch || c.challenge || ""}</p>
           <div class="bts-label solution">● SOLUTION</div>
-          <p>${c.solution}</p>
+          <p>${c.sol || c.solution || ""}</p>
         </div>
       `).join("");
     }
 
-    // Built with chips
-    const stackItems = Array.isArray(p.stack)
-      ? p.stack
-      : (typeof p.stack === "string" ? p.stack.split(",").map(s => s.trim()).filter(Boolean) : []);
+    // Built with chips (uses p.stack)
+    const stackItems = Array.isArray(p.stack) ? p.stack : [];
     document.getElementById("stackChips").innerHTML = stackItems.map(s => `<span class="stack-chip">${s}</span>`).join("");
 
-    // Information Table
-    const infoRows = [
-      ["Category", p.tag || "Mobile App"],
-      ["Type", p.type || "Freelance Project"],
-      ["Apps", p.apps || "iOS & Android"],
-      ["Year", p.year || "2026"]
-    ];
-    document.getElementById("infoTable").innerHTML = infoRows.map(([k, v]) => `
-      <tr><td>${k}</td><td>${v}</td></tr>
+    // Information Table (uses p.info with { k, v })
+    const infoRows = p.info || [];
+    document.getElementById("infoTable").innerHTML = infoRows.map(row => `
+      <tr><td>${row.k}</td><td>${row.v}</td></tr>
     `).join("");
 
     // More apps by Alaa (2 other projects)
@@ -571,7 +544,7 @@
     document.getElementById("moreGrid").innerHTML = others.map(o => `
       <a href="project.html?id=${o.id}" class="more-card">
         <div class="more-left">
-          <img src="${o.logo || o.icon || o.image}" alt="${o.title}" class="more-logo" />
+          <img src="${o.logo || o.image}" alt="${o.title}" class="more-logo" />
           <div>
             <h4>${o.title}</h4>
             <p>${o.shortDesc || ""}</p>
