@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Graphics & Book Covers | Alaa Kobeissy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .gfx-hero {
+      padding: 48px 0 36px;
+      border-bottom: 1px solid var(--border);
+      background: radial-gradient(circle at 80% 20%, rgba(201, 243, 29, 0.08), transparent 45%);
+    }
+    .gfx-hero h1 { font-size: clamp(2.2rem, 4.5vw, 3.6rem); margin-bottom: 10px; }
+    .gfx-hero h1 span { color: var(--accent); }
+    .gfx-hero p { color: var(--text-muted); max-width: 660px; margin-bottom: 24px; }
+
+    /* Filter Tabs */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .filter-btn {
+      background: #161a1d;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 9px 20px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--accent);
+      color: #0b0d0e;
+      border-color: var(--accent);
+    }
+
+    /* Featured Roll-Up Banner Card */
+    .banner-showcase {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 32px;
+      align-items: center;
+      background: linear-gradient(135deg, #161d10 0%, #121517 100%);
+      border: 2px solid var(--accent);
+      border-radius: 16px;
+      padding: 36px;
+      margin: 40px 0 36px;
+      box-shadow: 0 14px 40px rgba(201, 243, 29, 0.1);
+    }
+    .banner-badge {
+      display: inline-block;
+      background: var(--accent);
+      color: #0b0d0e;
+      font-weight: 800;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .banner-showcase h2 { font-size: 2rem; margin-bottom: 12px; line-height: 1.15; }
+    .banner-showcase p { color: var(--text-muted); font-size: 0.96rem; margin-bottom: 22px; }
+    .banner-thumb {
+      display: flex;
+      justify-content: center;
+      background: #0b0d0e;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      cursor: pointer;
+      transition: 0.25s;
+    }
+    .banner-thumb:hover { border-color: var(--accent); transform: scale(1.02); }
+    .banner-thumb img {
+      max-height: 300px;
+      width: auto;
+      border-radius: 6px;
+      display: block;
+    }
+
+    /* Books Grid */
+    .gfx-section-title { font-size: 1.5rem; margin: 28px 0 18px; color: #fff; }
+    .gfx-section-title span { color: var(--accent); }
+    .gfx-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 22px;
+      margin-bottom: 64px;
+    }
+    .gfx-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .gfx-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-5px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+    }
+    .gfx-img-wrap {
+      background: #0b0d0e;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 12px;
+      aspect-ratio: 3 / 4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .gfx-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+    .gfx-card:hover .gfx-img-wrap img { transform: scale(1.04); }
+    .gfx-tag {
+      display: inline-block;
+      color: var(--accent);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 4px;
+    }
+    .gfx-card h3 { font-size: 1.05rem; margin-bottom: 4px; line-height: 1.25; color: #fff; }
+    .gfx-card p { color: var(--text-muted); font-size: 0.82rem; margin: 0; }
+
+    /* Lightbox Modal */
+    .gfx-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(0, 0, 0, 0.9);
+      backdrop-filter: blur(6px);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .gfx-modal.active { display: flex; }
+    .gfx-modal-box {
+      position: relative;
+      max-width: 780px;
+      width: 100%;
+      background: #121517;
+      border: 1px solid var(--accent);
+      border-radius: 14px;
+      padding: 18px;
+      text-align: center;
+    }
+    .gfx-modal-box img {
+      max-width: 100%;
+      max-height: 78vh;
+      object-fit: contain;
+      border-radius: 8px;
+      display: inline-block;
+    }
+    .gfx-modal-box p { color: #fff; margin-top: 12px; font-weight: 600; font-size: 0.95rem; }
+    .gfx-close {
+      position: absolute;
+      top: -14px;
+      right: -14px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #0b0d0e;
+      border: none;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    @media (max-width: 780px) {
+      .banner-showcase { grid-template-columns: 1fr; padding: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="back-bar">
+    <div class="container">
+      <a href="index.html#graphics" class="back-link">← Back to Portfolio</a>
+    </div>
+  </div>
+
+  <section class="gfx-hero">
+    <div class="container">
+      <span class="sec-kicker">Design &amp; Publications</span>
+      <h1>Book Covers &amp; <span>Graphics</span></h1>
+      <p>
+        Selected cover designs and promotional print materials created for the <strong>Barmaja Coding, Robotics &amp; AI Series</strong>. Click any artwork to preview in full size.
+      </p>
+
+      <div class="filter-bar">
+        <button class="filter-btn active" onclick="filterItems('all', this)">All Works</button>
+        <button class="filter-btn" onclick="filterItems('books', this)">Book Covers (9)</button>
+        <button class="filter-btn" onclick="filterItems('print', this)">Banners &amp; Print (1)</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <!-- Featured Banner Showcase -->
+    <div class="banner-showcase" data-category="print">
+      <div>
+        <span class="banner-badge">★ Featured Print &amp; Branding</span>
+        <h2>Empowering Your Digital Future</h2>
+        <p>
+          Full-height roll-up banner design for <strong>Barmaja</strong>, highlighting innovative education, coding, robotics, and technology solutions with a clean visual hierarchy and QR integration.
+        </p>
+        <button class="btn-accent" onclick="openGfx('banner.jpeg', 'Barmaja Promotional Roll-Up Banner — Empowering Your Digital Future')">
+          View Full Banner <span class="arrow">&gt;</span>
+        </button>
+      </div>
+      <div class="banner-thumb" onclick="openGfx('banner.jpeg', 'Barmaja Promotional Roll-Up Banner — Empowering Your Digital Future')">
+        <img src="banner.jpeg" alt="Barmaja Promotional Banner" />
+      </div>
+    </div>
+
+    <!-- Book Covers Grid -->
+    <h2 class="gfx-section-title" id="booksHeading">Barmaja <span>Book Covers Series</span></h2>
+    <div class="gfx-grid" id="gfxGrid">
+      <div class="gfx-card" data-category="books" onclick="openGfx('c0.jpeg', 'Early Coding Workbook (Ages 4–6) — Barmaja Series')">
+        <div class="gfx-img-wrap">
+          <img src="c0.jpeg" alt="Early Coding Workbook" />
+        </div>
+        <span class="gfx-tag">Ages 4–6 • Starter</span>
+        <h3>Early Coding Workbook</h3>
+        <p>Playful visual layout introducing logic and sequencing.</p>
+      </div>
+
+      <div class="gfx-card" data-category="books" onclick="openGfx('c1-1.jpeg', 'Level 1: Code & Play — Volume 1 (2026)')">
+        <div class="gfx-img-wrap">
+          <img src="c1-1.jpeg" alt="Level 1 Code and Play Volume 1" />
+        </div>
+        <span class="gfx-tag">Level 1 • Volume 1</span>
+        <h3>Code &amp; Play (Vol. 1)</h3>
+        <p>Blue edition cover design for Barmaja 2026.</p>
+      </div>
+
+      <div class="gfx-card" data-category="books" onclick="openGfx('c1-2.jpeg', 'Level 1: Code & Play — Volume 2 (2026)')">
+        <div class="gfx-img-wrap">
+          <img src="c1-2.jpeg" alt="Level 1 Code and Play Volume 2" />
+        </div>
+        <span class="gfx-tag">Level 1 • Volume 2</span>
+        <h3>Code &amp; Play (Vol. 2)</h3>
+        <p>Green edition cover design for Barmaja 2026.</p>
+      </div>
+
+      <div class="gfx-card" data-category="books" onclick="openGfx('c2-1.jpeg', 'Level 2: Code & Create — Volume 1 (2026)')">
+        <div class="gfx-img-wrap">
+          <img src="c2-1.jpeg" alt="Level 2 Code and Create Volume 1" />
+        </div>
+        <span class="gfx-tag">Level 2 • Volume 1</span>
+        <h3>Code &amp; Create (Vol. 1)</h3>
+        <p>Gold edition cover design for young creators.</p>
+      </div>
+
+      <div class="gfx-card" data-category="books" onclick="openGfx('c2-2.jpeg', 'Level 2: Code & Create — Volume 2 (2026)')">
+        <div class="gfx-img-wrap">
+          <img src="c2-2.jpeg" alt="Level 2 Code and Create Volume 2" />
+        </div>
+        <span class="gfx-tag">Level 2 • Volume 2</span>
+        <h3>Code &amp; Create (Vol. 2)</h3>
+        <p>Purple edition cover design for young creators.</p>
+      </div>
+
+      <div class="gfx-card" data-category="books" onclick="openGfx('c3-1.jpeg', 'Level 3: Code & Build — Volume 1 (2026)')">
+        <div class="gfx-img-wrap">
+          <img src="c3-1.jpeg" alt="Level 3 Code and Build Volume 1" />
+        </div>
+        <span class="gfx-tag">Level 3 • Volume 1</span>
+        <h3>Code &amp; Build (Vol. 1)</h3>
+        <p>Olive-green edition for intermediate builders.</p>
+      </div>
+
+      <div class="gfx-card" data-category="books" onclick="openGfx('c3-2.jpeg', 'Level 3: Code & Build — Volume 2 (2026)')">
+        <div class="gfx-img-wrap">
+          <img src="c3-2.jpeg" alt="Level 3 Code and Build Volume 2" />
+        </div>
+        <span class="gfx-tag">Level 3 • Volume 2</span>
+        <h3>Code &amp; Build (Vol. 2)</h3>
+        <p>Orange edition for intermediate builders.</p>
+      </div>
+
+      <div class="gfx-card" data-category="books" onclick="openGfx('c4-1.jpeg', 'Level 4: Code & Innovate — Volume 1 (2026)')">
+        <div class="gfx-img-wrap">
+          <img src="c4-1.jpeg" alt="Level 4 Code and Innovate Volume 1" />
+        </div>
+        <span class="gfx-tag">Level 4 • Volume 1</span>
+        <h3>Code &amp; Innovate (Vol. 1)</h3>
+        <p>Crimson edition covering robotics &amp; AI innovation.</p>
+      </div>
+
+      <div class="gfx-card" data-category="books" onclick="openGfx('c4-2.jpeg', 'Level 4: Code & Innovate — Volume 2 (2026)')">
+        <div class="gfx-img-wrap">
+          <img src="c4-2.jpeg" alt="Level 4 Code and Innovate Volume 2" />
+        </div>
+        <span class="gfx-tag">Level 4 • Volume 2</span>
+        <h3>Code &amp; Innovate (Vol. 2)</h3>
+        <p>Teal edition covering robotics &amp; AI innovation.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© 2027 Alaa Kobeissy.</p>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div id="gfxModal" class="gfx-modal" onclick="closeGfx()">
+    <div class="gfx-modal-box" onclick="event.stopPropagation()">
+      <button class="gfx-close" onclick="closeGfx()">✕</button>
+      <img id="gfxModalImg" src="" alt="Artwork Preview" />
+      <p id="gfxModalTitle"></p>
+    </div>
+  </div>
+
+  <script>
+    function openGfx(src, title) {
+      document.getElementById("gfxModalImg").src = src;
+      document.getElementById("gfxModalTitle").textContent = title;
+      document.getElementById("gfxModal").classList.add("active");
+    }
+    function closeGfx() {
+      document.getElementById("gfxModal").classList.remove("active");
+    }
+    function filterItems(cat, btn) {
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+
+      const banner = document.querySelector(".banner-showcase");
+      const heading = document.getElementById("booksHeading");
+      const cards = document.querySelectorAll(".gfx-card");
+
+      if (cat === "all") {
+        banner.style.display = "grid";
+        heading.style.display = "block";
+        cards.forEach(c => c.style.display = "flex");
+      } else if (cat === "books") {
+        banner.style.display = "none";
+        heading.style.display = "block";
+        cards.forEach(c => c.style.display = "flex");
+      } else if (cat === "print") {
+        banner.style.display = "grid";
+        heading.style.display = "none";
+        cards.forEach(c => c.style.display = "none");
+      }
+    }
+  </script>
+</body>
+</html>
