@@ -10,26 +10,19 @@
   <link rel="stylesheet" href="style.css" />
   <style>
     .showcase-wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
-/* Hero Header */
+
+    /* Hero Header */
     .app-hero {
       display: block !important;
-      padding: 40px 0 28px !important;
+      padding: 36px 0 20px !important;
       background: transparent !important;
     }
-    .app-hero-info h1 {
-      font-size: clamp(2rem, 4vw, 3rem);
-      margin: 0 0 4px;
-      line-height: 1.1;
-      color: #ffffff !important;
-    }
-
- 
     .app-hero-top {
       display: flex;
       align-items: center;
-      gap: 24px;
+      gap: 22px;
       flex-wrap: wrap;
-      margin-bottom: 28px;
+      margin-bottom: 24px;
     }
     .app-logo {
       width: 92px;
@@ -52,12 +45,17 @@
       font-family: 'Oswald', sans-serif;
       font-size: 2.2rem;
       font-weight: 700;
-      display: flex;
+      display: none;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
     }
-  
+    .app-hero-info h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      margin: 0 0 4px;
+      line-height: 1.1;
+      color: #ffffff !important;
+    }
     .app-subtitle-author {
       color: var(--accent);
       font-weight: 700;
@@ -67,11 +65,43 @@
     }
     .app-hero-info p {
       color: var(--text-muted);
-      font-size: 0.98rem;
-      margin: 0;
+      font-size: 0.96rem;
+      margin: 0 0 14px;
       max-width: 720px;
     }
 
+    /* Like / Heart Button */
+    .like-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 77, 109, 0.1);
+      color: #ff4d6d;
+      border: 1px solid rgba(255, 77, 109, 0.4);
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: 'Inter', sans-serif;
+    }
+    .like-btn:hover {
+      background: rgba(255, 77, 109, 0.2);
+      transform: translateY(-1px);
+    }
+    .like-btn.liked {
+      background: #ff4d6d;
+      color: #ffffff;
+      border-color: #ff4d6d;
+    }
+    .like-btn svg {
+      transition: transform 0.2s ease;
+    }
+    .like-btn.liked svg {
+      fill: #ffffff;
+      transform: scale(1.15);
+    }
 
     /* Stats Strip (meta) */
     .stats-strip {
@@ -80,7 +110,7 @@
       grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)) !important;
       border-top: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
-      padding: 18px 0;
+      padding: 16px 0;
       gap: 12px;
       text-align: center;
     }
@@ -94,10 +124,10 @@
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: var(--text-muted);
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
     .stat-value {
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       font-weight: 800;
       color: #fff;
     }
@@ -107,9 +137,9 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin: 42px 0 18px;
+      margin: 28px 0 14px;
     }
-    .sec-title-row h2 { font-size: 1.5rem; margin: 0; color: #fff; }
+    .sec-title-row h2 { font-size: 1.4rem; margin: 0; color: #fff; }
     .sec-title-row h2 span { color: var(--accent); }
     .carousel-arrows { display: flex; gap: 8px; }
     .arrow-btn {
@@ -132,11 +162,11 @@
     /* Screenshots Carousel */
     .gallery-track {
       display: flex;
-      gap: 18px;
+      gap: 16px;
       overflow-x: auto;
       scroll-snap-type: x mandatory;
       scroll-behavior: smooth;
-      padding: 6px 2px 18px;
+      padding: 4px 2px 14px;
       scrollbar-width: thin;
       scrollbar-color: var(--accent) #161a1d;
     }
@@ -160,24 +190,37 @@
     /* Two-column layouts */
     .two-col {
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 32px;
-      margin-top: 42px;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 26px;
+      align-items: stretch;
     }
-    .about-text p { color: var(--text-muted); font-size: 0.96rem; line-height: 1.75; margin: 0 0 14px; }
-
-    /* What I built Box */
-    .built-box {
+    .panel-box {
       background: #14181b;
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 22px;
+      height: 100%;
     }
+    .panel-box h2 {
+      font-size: 1.35rem;
+      margin: 0 0 14px;
+      color: #fff;
+    }
+    .about-text p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.75;
+      margin: 0 0 12px;
+    }
+    .about-text p:last-child { margin-bottom: 0; }
+
+    /* What I built items */
     .built-item {
       display: flex;
       align-items: flex-start;
       gap: 12px;
-      padding: 12px 0;
+      padding: 11px 0;
       border-bottom: 1px solid var(--border);
     }
     .built-item:last-child { border-bottom: none; padding-bottom: 0; }
@@ -235,13 +278,13 @@
     .bts-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 18px;
+      gap: 16px;
     }
     .bts-card {
       background: #14181b;
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 22px;
+      padding: 20px;
     }
     .bts-label {
       display: inline-flex;
@@ -254,13 +297,13 @@
       margin-bottom: 6px;
     }
     .bts-label.challenge { color: #ff5f56; }
-    .bts-label.solution { color: #27c93f; margin-top: 16px; }
+    .bts-label.solution { color: #27c93f; margin-top: 14px; }
     .bts-card p { margin: 0; color: #e2e8f0; font-size: 0.92rem; line-height: 1.6; }
 
     /* Built with Chips & Info Table */
-    .stack-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .stack-chips { display: flex; flex-wrap: wrap; gap: 8px; }
     .stack-chip {
-      background: #161a1d;
+      background: #1c2125;
       border: 1px solid var(--border);
       color: #fff;
       padding: 7px 14px;
@@ -268,25 +311,25 @@
       font-size: 0.82rem;
       font-weight: 600;
     }
-    .info-table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+    .info-table { width: 100%; border-collapse: collapse; }
     .info-table tr { border-bottom: 1px solid var(--border); }
     .info-table tr:last-child { border-bottom: none; }
-    .info-table td { padding: 12px 0; font-size: 0.9rem; }
+    .info-table td { padding: 10px 0; font-size: 0.9rem; }
     .info-table td:first-child { color: var(--text-muted); }
     .info-table td:last-child { color: #fff; font-weight: 700; text-align: right; }
 
-    /* More Apps */
+    /* More Apps (4 apps in 2x2 grid) */
     .more-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 16px;
-      margin-bottom: 64px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-bottom: 50px;
     }
     .more-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 16px 18px;
+      padding: 14px 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -294,7 +337,7 @@
       text-decoration: none;
       transition: 0.2s;
     }
-    .more-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+    .more-card:hover { border-color: var(--accent); transform: translateY(-2px); }
     .more-left { display: flex; align-items: center; gap: 14px; min-width: 0; }
     .more-logo {
       width: 52px;
@@ -305,8 +348,31 @@
       padding: 4px;
       flex-shrink: 0;
     }
+    .more-logo-fb {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      background: #161a1d;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
     .more-card h4 { margin: 0 0 2px; font-size: 1rem; color: #fff; }
-    .more-card p { margin: 0; font-size: 0.8rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px; }
+    .more-card p {
+      margin: 0;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 240px;
+    }
     .view-pill {
       background: #161a1d;
       color: var(--accent);
@@ -348,7 +414,7 @@
     }
 
     @media (max-width: 820px) {
-      .two-col { grid-template-columns: 1fr; gap: 24px; }
+      .two-col, .more-grid { grid-template-columns: 1fr; }
       .stat-cell { border-right: none; }
     }
   </style>
@@ -365,12 +431,18 @@
     <!-- Hero -->
     <section class="app-hero">
       <div class="app-hero-top">
-        <img id="projLogo" class="app-logo" src="" alt="App Logo" style="display:none;" onerror="this.style.display='none'; document.getElementById('projLogoFallback').style.display='flex';" />
-        <div id="projLogoFallback" class="app-logo-fallback" style="display:none;"></div>
+        <img id="projLogo" class="app-logo" src="" alt="App Logo" style="display:none;" />
+        <div id="projLogoFallback" class="app-logo-fallback"></div>
         <div class="app-hero-info">
           <h1 id="projTitle">Loading...</h1>
           <span class="app-subtitle-author">Alaa Kobeissy • Senior Flutter Developer</span>
           <p id="projSubtitle"></p>
+          <button id="likeBtn" class="like-btn" onclick="toggleLike()" aria-label="Like this project">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+            </svg>
+            <span id="likeCount">0</span>
+          </button>
         </div>
       </div>
 
@@ -390,15 +462,15 @@
       <div class="gallery-track" id="projectGallery"></div>
     </section>
 
-    <!-- About + What I built -->
+    <!-- About + What I built (aligned inside matching cards) -->
     <section class="two-col" id="aboutSection">
-      <div class="about-text">
-        <h2 style="font-size:1.5rem; margin:0 0 14px;">About this app</h2>
+      <div class="panel-box about-text">
+        <h2>About this app</h2>
         <div id="projAbout"></div>
       </div>
-      <div id="whatIBuiltWrap" style="display:none;">
-        <h2 style="font-size:1.5rem; margin:0 0 14px;">What I built</h2>
-        <div class="built-box" id="whatIBuiltList"></div>
+      <div class="panel-box" id="whatIBuiltWrap" style="display:none;">
+        <h2>What I built</h2>
+        <div id="whatIBuiltList"></div>
       </div>
     </section>
 
@@ -414,19 +486,19 @@
       <div class="bts-grid" id="btsGrid"></div>
     </section>
 
-    <!-- Built with + Information -->
-    <section class="two-col" style="margin-bottom: 12px;">
-      <div>
-        <h2 style="font-size:1.4rem; margin:0;">Built with</h2>
+    <!-- Built with + Information (aligned inside matching cards) -->
+    <section class="two-col">
+      <div class="panel-box">
+        <h2>Built with</h2>
         <div class="stack-chips" id="stackChips"></div>
       </div>
-      <div>
-        <h2 style="font-size:1.4rem; margin:0;">Information</h2>
+      <div class="panel-box">
+        <h2>Information</h2>
         <table class="info-table" id="infoTable"></table>
       </div>
     </section>
 
-    <!-- More Apps -->
+    <!-- More Apps (4 apps) -->
     <section id="moreAppsSection">
       <div class="sec-title-row"><h2>More apps by <span>Alaa</span></h2></div>
       <div class="more-grid" id="moreGrid"></div>
@@ -455,21 +527,50 @@
     document.getElementById("projTitle").textContent = p.title;
     document.getElementById("projSubtitle").textContent = p.subtitle || p.shortDesc || "";
 
-    // Logo with fallback to icon text
+    // Logo handling (never shows both logo & fallback letter together)
+    const logoEl = document.getElementById("projLogo");
     const logoFallback = document.getElementById("projLogoFallback");
     logoFallback.textContent = p.icon || p.title.charAt(0);
+
     if (p.logo) {
-      const logoEl = document.getElementById("projLogo");
       logoEl.src = p.logo;
       logoEl.alt = `${p.title} Logo`;
       logoEl.style.display = "block";
+      logoFallback.style.display = "none";
+      logoEl.onerror = function() {
+        logoEl.style.display = "none";
+        logoFallback.style.display = "flex";
+      };
     } else {
+      logoEl.style.display = "none";
       logoFallback.style.display = "flex";
     }
 
-    // Quick Stats Strip (uses p.meta)
-    const metaItems = p.meta || [];
-    document.getElementById("statsStrip").innerHTML = metaItems.map(m => `
+    // Like / Heart button (persisted in localStorage per project)
+    const likeKey = `alaa_like_${p.id}`;
+    const countKey = `alaa_like_count_${p.id}`;
+    const baseLikes = 3; // starting count
+    let isLiked = localStorage.getItem(likeKey) === "true";
+    let totalLikes = parseInt(localStorage.getItem(countKey), 10);
+    if (isNaN(totalLikes)) totalLikes = baseLikes;
+
+    function renderLike() {
+      const btn = document.getElementById("likeBtn");
+      document.getElementById("likeCount").textContent = totalLikes;
+      if (isLiked) btn.classList.add("liked");
+      else btn.classList.remove("liked");
+    }
+    function toggleLike() {
+      isLiked = !isLiked;
+      totalLikes = isLiked ? totalLikes + 1 : Math.max(0, totalLikes - 1);
+      localStorage.setItem(likeKey, isLiked);
+      localStorage.setItem(countKey, totalLikes);
+      renderLike();
+    }
+    renderLike();
+
+    // Quick Stats Strip (meta)
+    document.getElementById("statsStrip").innerHTML = (p.meta || []).map(m => `
       <div class="stat-cell">
         <div class="stat-label">${m.label}</div>
         <div class="stat-value">${m.val}</div>
@@ -490,14 +591,14 @@
       </div>
     `).join("");
 
-    // About this app (uses p.about)
+    // About this app
     const aboutText = p.about || p.fullDesc || p.shortDesc || "";
     document.getElementById("projAbout").innerHTML = aboutText
       .split("\n")
       .filter(Boolean)
       .map(line => `<p>${line}</p>`).join("");
 
-    // What I built (uses p.built with { t, d })
+    // What I built
     if (p.built && p.built.length) {
       document.getElementById("whatIBuiltWrap").style.display = "block";
       document.getElementById("whatIBuiltList").innerHTML = p.built.map(item => `
@@ -511,7 +612,7 @@
       `).join("");
     }
 
-    // Features Grid (uses p.features with { icon, t, d })
+    // Features Grid
     if (p.features && p.features.length) {
       document.getElementById("featuresSection").style.display = "block";
       document.getElementById("featuresGrid").innerHTML = p.features.map(f => `
@@ -525,7 +626,7 @@
       `).join("");
     }
 
-    // Behind the scenes (uses p.challenges with { ch, sol })
+    // Behind the scenes
     if (p.challenges && p.challenges.length) {
       document.getElementById("btsSection").style.display = "block";
       document.getElementById("btsGrid").innerHTML = p.challenges.map(c => `
@@ -538,22 +639,23 @@
       `).join("");
     }
 
-    // Built with chips (uses p.stack)
-    const stackItems = Array.isArray(p.stack) ? p.stack : [];
-    document.getElementById("stackChips").innerHTML = stackItems.map(s => `<span class="stack-chip">${s}</span>`).join("");
+    // Built with chips
+    document.getElementById("stackChips").innerHTML = (p.stack || []).map(s => `<span class="stack-chip">${s}</span>`).join("");
 
-    // Information Table (uses p.info with { k, v })
-    const infoRows = p.info || [];
-    document.getElementById("infoTable").innerHTML = infoRows.map(row => `
+    // Information Table
+    document.getElementById("infoTable").innerHTML = (p.info || []).map(row => `
       <tr><td>${row.k}</td><td>${row.v}</td></tr>
     `).join("");
 
-    // More apps by Alaa (2 other projects)
-    const others = PROJECTS.filter(item => item.id !== p.id).slice(0, 2);
+    // More apps by Alaa (4 other projects)
+    const others = PROJECTS.filter(item => item.id !== p.id).slice(0, 4);
     document.getElementById("moreGrid").innerHTML = others.map(o => `
       <a href="project.html?id=${o.id}" class="more-card">
         <div class="more-left">
-          <img src="${o.logo || o.image}" alt="${o.title}" class="more-logo" />
+          ${o.logo
+            ? `<img src="${o.logo}" alt="${o.title}" class="more-logo" onerror="this.style.display='none'" />`
+            : `<div class="more-logo-fb">${o.icon || o.title.charAt(0)}</div>`
+          }
           <div>
             <h4>${o.title}</h4>
             <p>${o.shortDesc || ""}</p>
