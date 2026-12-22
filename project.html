@@ -10,7 +10,24 @@
   <link rel="stylesheet" href="style.css" />
   <style>
     .showcase-wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
-
+/* Fix huge vertical gaps inherited from style.css */
+    .showcase-wrap section {
+      padding: 0 !important;
+      margin: 0 0 28px 0 !important;
+    }
+    .showcase-wrap .app-hero {
+      padding: 32px 0 0 !important;
+      margin-bottom: 24px !important;
+    }
+    .showcase-wrap .sec-title-row {
+      margin: 0 0 14px 0 !important;
+    }
+    .showcase-wrap .two-col {
+      margin-top: 0 !important;
+    }
+    .showcase-wrap .more-grid {
+      margin-bottom: 36px !important;
+    }
     /* Hero Header */
     .app-hero {
       display: block !important;
