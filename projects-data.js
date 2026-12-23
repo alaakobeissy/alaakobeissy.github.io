@@ -274,24 +274,24 @@ const PROJECTS = [
     id: "kalimat",
     logo: "kalimat.png",
     icon: "K",
-    tag: "NGO • Education (iPadOS)",
-    title: "KALIMAT NGO",
+    tag: "Education (iPadOS)",
+    title: "KALIMAT",
     shortDesc: "Youth & talent development platform for STEM, robotics, coding, and special education.",
     subtitle: "Empowering young generations through STEM, Robotics, Coding & Special Education",
     image: "kalimat-breif.png",
     meta: [
-      { label: "APP", val: "NGO & Education" },
+      { label: "APP", val: "Education" },
       { label: "PLATFORMS", val: "iPadOS · iOS" },
       { label: "FOUNDED", val: "Est. 2010" },
       { label: "MY ROLE", val: "iOS / Flutter Dev" },
-      { label: "CATEGORY", val: "EdTech / NGO" }
+      { label: "CATEGORY", val: "EdTech" }
     ],
     previews: [
       { title: "Student & Staff Login", desc: "Dedicated secure access tailored for tablet and mobile users." },
       { title: "STEM & Coding Programs", desc: "Structured directory for E-Robot, Chess, STEAM, and Code classes." },
       { title: "Class Schedule & Levels", desc: "Real-time workshop timings, levels, and multi-profile student tracking." }
     ],
-    about: "Built for Kalimat NGO (Lebanese Association for Ability Development, founded 2010), this tablet- and mobile-optimized app supports STEM, robotics, AI, and special education programs with multi-profile student schedules.",
+    about: "Built for Kalimat (Lebanese Association for Ability Development, founded 2010), this tablet- and mobile-optimized app supports STEM, robotics, AI, and special education programs with multi-profile student schedules.",
     built: [
       { t: "Multi-Profile Management", d: "Supports multiple student profiles and levels under one account." },
       { t: "Real-Time Class Schedules", d: "Clear weekly views of workshop days, start times, and end times." },
@@ -310,7 +310,7 @@ const PROJECTS = [
     ],
     stack: ["iOS & iPadOS", "Flutter", "EdTech", "Multi-Profile", "Scheduling"],
     info: [
-      { k: "Organization", v: "Kalimat NGO (Est. 2010)" },
+      { k: "Organization", v: "Kalimat (Est. 2010)" },
       { k: "Focus", v: "STEM & Special Education" },
       { k: "Platform", v: "iPadOS & iOS" }
     ]
