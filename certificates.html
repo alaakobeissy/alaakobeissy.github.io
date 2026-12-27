@@ -316,5 +316,16 @@
     })
   });
 </script>
+  <script>
+  fetch("https://script.google.com/macros/s/AKfycbxD1SFZ8HeE6p8UOW-hKLSL-iHFiegLCTL6eT4314V53PfIUN25K38-WxhHWkC5USDmiA/exec", {
+    method: "POST",
+    mode: "no-cors",
+    body: JSON.stringify({
+      page: window.location.pathname + window.location.search,
+      referrer: document.referrer || "direct",
+      ua: navigator.userAgent
+    })
+  });
+</script>
 </body>
 </html>
